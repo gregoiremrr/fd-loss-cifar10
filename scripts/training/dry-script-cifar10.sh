@@ -1,0 +1,13 @@
+torchrun --standalone --nproc_per_node=1 train.py \
+    --outdir=training-runs/cifar10-fdloss \
+    --data=datasets/cifar10.zip \
+    --preset=fd-cifar10 \
+    --pretrained-pkl=/home/gregoiremourre/model-snapshot-0081788-0.100.pkl \
+    --fd-ref=fid-refs/cifar10-fdloss.pkl \
+    --batch-size=256 \
+    --max-batch-gpu=32 \
+    --no-fp16 \
+    --status=1Ki \
+    --snapshot=64Ki \
+    --checkpoint=128Ki \
+    --dry-run
